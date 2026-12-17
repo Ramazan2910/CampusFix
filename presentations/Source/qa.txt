@@ -1,0 +1,60 @@
+CampusFix hansı problemi həll edir?
+Tələbə nasazlığı qeyd edir, başqa tələbə həmin müraciəti təsdiqləyir. Hər ikisi təmirin nəticəsini eyni yerdə görür.
+Для примера назовите один проектор, двух студентов и одну историю ремонта.
+Niyə Python seçildi?
+Python-da biznes qaydalarını aydın yazmaq olur. Django ilə birlikdə həm server məntiqini, həm də testləri eyni dildə hazırladım.
+Удобно показать это на проверке дубля и тесте, который проверяет тот же случай.
+Niyə Django seçildi?
+Django giriş, sessiyalar, formalar, ORM və test vasitələri təqdim edir. Buna görə diqqətimi müraciət qaydalarına yönəldə bildim.
+Готовая аутентификация снимает задачу самостоятельной реализации хранения паролей.
+Niyə SQLite istifadə olundu?
+Bu yerli prototip üçün ayrıca verilənlər bazası serverinə ehtiyac yoxdur. SQLite məlumatları bir faylda saxlayır və tranzaksiyaları dəstəkləyir.
+При большом числе параллельных записей SQLite сериализует операции. Для внедрения стоит оценить PostgreSQL.
+Frontend və backend arasındakı fərq nədir?
+Frontend brauzerdə xəritəni və formaları göstərir. Backend istifadəçi hüquqlarını yoxlayır, müraciəti emal edir və bazaya yazır.
+На примере дубликата браузер показывает подсказку, а окончательное решение принимает сервер.
+Django ORM nədir?
+ORM Python obyektləri vasitəsilə verilənlər bazası ilə işləməyə imkan verir. Məsələn, açıq müraciətləri model üzərindən seçirəm.
+ORM преобразует операции над моделями в SQL. Сама база здесь SQLite.
+MVT arxitekturası necə işləyir?
+Model məlumatın quruluşunu təsvir edir. View sorğunu emal edir və lazım olduqda xidməti çağırır. Template cavabı HTML kimi göstərir.
+Путь создания проходит через представление, форму, сервис и модель. Шаблон получает данные для вывода.
+Modular Monolith nədir?
+Bu, funksiyaları modullara bölünmüş vahid tətbiqdir. CampusFix-də accounts, campus, issues və dashboard eyni sistem daxilində işləyir.
+Границы модулей логические. Запуск и развёртывание общие. Схема C4 на слайде 9 показывает место приложения.
+Niyə mikroservislər seçilmədi?
+Bir korpus üçün hazırlanmış prototipdə xidmətləri ayrı yerləşdirmək əlavə idarəetmə tələb edərdi. Hazırda bir tətbiqi qurmaq və yoxlamaq daha sadədir.
+У микросервисов есть цена в виде сетевых вызовов и независимого развёртывания. Сейчас отдельное масштабирование не требуется.
+SDLC nədir?
+Proqram təminatının həyat dövrüdür. Ehtiyacın müəyyənləşdirilməsi, layihələndirmə, hazırlama, sınaq, istifadəyə vermə və sonrakı dəstəyi əhatə edir.
+Для проекта можно привести путь от сценария в 204 до установки на ноутбук. Эксплуатации в масштабе университета пока нет.
+İnkremental model nədir?
+Məhsula mərhələlərlə yeni imkanlar əlavə olunur. CampusFix-i giriş, xəritə, müraciətlər, panel və təkmilləşdirmə hissələri ilə izah edə bilərəm.
+Это объяснение функциональных приращений. Формальные спринты и командный Scrum не заявлены.
+User Story nədir?
+İstifadəçinin məqsədini və gözlədiyi faydanı qısa ifadə edir. Tələbə kimi mövcud problemi təsdiqləmək istəyirəm ki, ikinci müraciət yaranmasın.
+Назовите роль, действие и пользу. Технический способ хранения голосов относится к реализации.
+Acceptance Criteria nədir?
+Tələbin yerinə yetirildiyini göstərən yoxlanıla bilən şərtlərdir. İkinci tələbə təsdiqlədikdən sonra bir aktiv müraciət və iki məlumat verən şəxs qalmalıdır.
+Начальное условие, действие и наблюдаемый результат образуют Given, When, Then. Проверки TC-05–TC-07 относятся к этому требованию.
+Təkrar müraciətlərin qarşısı necə alınır?
+Konkret avadanlıq və nasazlıq növü açıq müraciətlə müqayisə olunur. Avadanlıq otağa bağlıdır. Server və bazadakı unikal indeks ikinci aktiv qeydə mane olur.
+Сравнение текста не требуется. После закрытия старое обращение остаётся в истории, а уникальный индекс допускает новое.
+İstifadəçi hüquqları necə yoxlanılır?
+Django sessiya vasitəsilə istifadəçini tanıyır. Server əməkdaş rolunu yoxlayır. Tələbənin statusu dəyişmək üçün göndərdiyi sorğu rədd edilir.
+Скрытой кнопки недостаточно. Тест TC-09 проверяет прямую отправку запроса и ответ 403.
+Three.js və WebGL necə işləyir?
+Three.js binanı həndəsi obyektlərdən qurur, WebGL səhnəni çəkir. Şüa ilə kəsişmə hesablanaraq seçilən mərtəbə tapılır. WebGL işləməsə, SVG görünür.
+Этажи объединены в группы, окна используют повторяющуюся геометрию. Схема помещений выполнена отдельно в SVG.
+Unit və integration testləri nə ilə fərqlənir?
+Unit testi kiçik hissəni təcrid olunmuş şəkildə yoxlayır. İnteqrasiya testi bir neçə hissənin birlikdə işləməsini sınayır. Burada xidmətlər real test bazası ilə yoxlanılıb.
+Не называйте все 23 теста модульными. Часть из них обращается к базе и HTTP-клиенту. Браузерный сценарий проверяется отдельно.
+Verilənlər bazasının bütövlüyü necə qorunur?
+Xarici açarlar əlaqələri qoruyur. Unikallıq eyni təsdiqin təkrarına mane olur. Müraciət və ilk təsdiq bir tranzaksiyada saxlanılır.
+Если операция прервётся, частичная запись откатится. Ограничение также связывает статус решения с датой, исполнителем и записью о ремонте.
+Sistem necə genişləndirilə bilər?
+Yeni korpusların məlumatlarını və planlarını əlavə etmək, sonra auditoriyalar arasında marşrutlar qurmaq olar. Yük artarsa, verilənlər bazasını yenidən qiymətləndirmək lazımdır.
+Сначала нужны проверенные планы и связи между этажами. Навигация и автоматическая классификация относятся к планам.
+Layihənin əsas məhdudiyyətləri hansılardır?
+Bir korpusun ikinci mərtəbəsi və altı auditoriya nümayiş etdirilir. Plan sadələşdirilib. Universitet miqyasında yük sınağı və real tətbiq hələ aparılmayıb.
+Для внедрения понадобятся реальные учётные записи, отключение деморежима, HTTPS, резервное копирование и проверка под нагрузкой.
