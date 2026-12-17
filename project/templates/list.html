@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<div class="row heading"><h1>{% if page == 'dashboard' %}İdarəetmə paneli{% elif page == 'mine' %}Müraciətlərim{% elif page == 'resolved' %}Həll edilmiş müraciətlər{% else %}Bütün müraciətlər{% endif %}</h1>{% if not user.is_staff %}{% include 'new.html' %}{% endif %}</div>
+{% if page == 'mine' %}<div class="row tabs"><a class="{% if not g.confirmed %}link{% endif %}" href="/mine/">Yaratdıqlarım</a><a class="{% if g.confirmed %}link{% endif %}" href="?confirmed=1">Təsdiqlədiklərim</a></div>{% endif %}
+{% if page == 'dashboard' %}<div class="stats four">{% for title,num,icon in stats %}<div class="panel"><i data-lucide="{{icon}}"></i><strong>{{num}}</strong>{{title}}</div>{% endfor %}</div>
+<div class="panel chart">{% for c in categories %}<div>{{c.name}} · {{c.total}}<progress value="{{c.total}}" max="{{stats.0.1|default:1}}"></progress></div>{% endfor %}</div>{% endif %}
+<form class="filters">{% if g.confirmed %}<input type="hidden" name="confirmed" value="1">{% endif %}
+<input name="q" value="{{g.q}}" placeholder="Müraciət axtar…" aria-label="Axtar">
+{% if page != 'resolved' %}<select name="status" aria-label="Status"><option value="">Bütün statuslar</option>{% for s in statuses %}<option value="{{s}}" {% if g.status == s %}selected{% endif %}>{{s.label}}</option>{% endfor %}</select>{% endif %}
+<select name="room" aria-label="Auditoriya"><option value="">Auditoriya</option>{% for r in rooms %}<option value="{{r.pk}}" {% if g.room == r.pk|stringformat:"s" %}selected{% endif %}>{{r}}</option>{% endfor %}</select>
+<select name="category" aria-label="Kateqoriya"><option value="">Kateqoriya</option>{% for c in categories %}<option value="{{c.pk}}" {% if g.category == c.pk|stringformat:"s" %}selected{% endif %}>{{c}}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sıralama"><option value="">Ən yeni</option><option value="old" {% if g.sort == 'old' %}selected{% endif %}>Ən köhnə</option><option value="votes" {% if g.sort == 'votes' %}selected{% endif %}>Təsdiq sayı</option></select>
+<button class="primary"><i data-lucide="search"></i>Axtar</button></form>
+{% if user.is_staff %}<section class="panel table">{% for i in issues %}<a class="line" href="/issue/{{i.pk}}/"><span>{{i.code}}</span><b>{{i.title}}<small>{{i.equipment.category}} · {{i.equipment}}</small></b><span>Aud. {{i.equipment.room}}</span>{% include 'badge.html' %}<span class="row"><i data-lucide="users"></i>{{i.count}}</span><small>{{i.created|date:"d.m.Y"}}</small></a>{% empty %}Müraciət tapılmadı.{% endfor %}</section>
+{% else %}<div class="cards">{% for i in issues %}{% include 'card.html' %}{% empty %}<p>Müraciət tapılmadı.</p>{% endfor %}</div>{% endif %}{% endblock %}

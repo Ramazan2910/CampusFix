@@ -1,0 +1,1 @@
+<span class="badge {{i.status}}"><i data-lucide="{% if i.status == "NEW" %}circle-dot{% elif i.status == "RESOLVED" %}circle-check{% else %}clock{% endif %}"></i>{{i.get_status_display}}</span>

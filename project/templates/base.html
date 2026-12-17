@@ -1,0 +1,7 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFix · AzTU</title><link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/style.css"><script src="/static/vendor/lucide.js" defer></script><script src="/static/app.js" defer></script></head>
+<body>{% if user.is_authenticated %}
+<header><div class="wrap row">{% include 'brand.html' %}
+<nav>{% if user.is_staff %}<a href="/dashboard/">İdarəetmə paneli</a><a href="/all/">Bütün müraciətlər</a><a href="/resolved/">Həll edilmiş müraciətlər</a>{% else %}<a href="/campus/">Ana səhifə</a><a href="/mine/">Müraciətlərim</a><a href="/all/">Bütün müraciətlər</a>{% endif %}<a href="{% if user.is_staff %}/campus/{% else %}/floor/{% endif %}">Kampus xəritəsi</a></nav>
+<div class="row account"><span class="avatar">{{user.initials}}</span><b>{{user.get_full_name}}<small>{% if user.is_staff %}Texniki əməkdaş{% else %}Tələbə{% endif %}</small></b><form action="/logout/" method="post">{% csrf_token %}<button class="plain" title="Çıxış"><i data-lucide="log-out"></i></button></form></div></div></header>{% endif %}
+{% for message in messages %}<div class="toast" role="status">{{message}}</div>{% endfor %}
+<main class="{% block layout %}wrap{% endblock %}">{% block content %}{% endblock %}</main></body></html>

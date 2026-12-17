@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/all/" class="row link"><i data-lucide="arrow-left"></i>Bütün müraciətlər</a>
+<div class="columns detail"><article class="panel"><div class="row spread"><span class="row"><span class="tile"><i data-lucide="{{i.icon}}"></i></span>{{i.code}}</span>{% include 'badge.html' %}</div>
+<h1>{{i.title}}</h1><p>{{i.equipment.room.floor}} · Auditoriya {{i.equipment.room}} · {{i.created|date:"d.m.Y H:i"}}</p>
+<div class="meta"><div><small>Kateqoriya</small>{{i.equipment.category}}</div><div><small>Obyekt</small>{{i.equipment}}</div><div><small>Nasazlıq növü</small>{{i.fault}}</div></div>
+<h3>Təsvir</h3>{{i.description|linebreaksbr}}
+{% if i.note %}<div class="result"><h3>Həll qeydi</h3>{{i.note|linebreaksbr}}<small>{{i.technician.get_full_name}} · {{i.resolved|date:"d.m.Y H:i"}}</small></div>{% endif %}
+<footer class="row"><i data-lucide="users"></i>{{i.votes.count}} nəfər bildirib</footer>{% include 'vote.html' %}
+{% if user.is_staff and not i.note %}<form method="post" action="/issue/{{i.pk}}/status/">{% csrf_token %}{% if i.status == 'NEW' %}<button class="primary wide" name="status" value="IN_PROGRESS">İcraya götür</button>{% else %}{{form.as_p}}<button class="primary wide" name="status" value="RESOLVED">Həll edildi</button>{% endif %}</form>{% endif %}</article>
+<aside class="panel"><h2>Status tarixçəsi</h2>{% for event in i.history.all %}<div class="event">{% include 'badge.html' with i=event %}<small>{{event.date|date:"d.m.Y H:i"}}</small></div>{% endfor %}</aside></div>{% endblock %}

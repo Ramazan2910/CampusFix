@@ -1,0 +1,6 @@
+<div class="scene" data-active="{{active|default:0}}" data-select="{{user.is_authenticated|yesno:'1,0'}}">
+<div class="stage"></div><div class="facade" hidden>{% include 'facade.html' %}</div>
+<span class="tip" hidden></span>
+<div class="tools row"><button title="Kiçilt" id="minus"><i data-lucide="minus"></i></button><button title="Böyüt" id="plus"><i data-lucide="plus"></i></button><button title="İlkin görünüş" id="reset"><i data-lucide="rotate-ccw"></i></button><button id="mode">2D</button></div>
+<div class="hint row"><i data-lucide="move-3d"></i> Modeli döndərmək üçün sürüşdürün</div>
+</div><script type="module" src="/static/scene.js" onerror="document.querySelector('.facade').hidden=false;document.querySelector('.tools').hidden=true;document.querySelector('.hint').hidden=true"></script>

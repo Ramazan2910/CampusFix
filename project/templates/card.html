@@ -1,0 +1,4 @@
+<a class="panel card" href="/issue/{{i.pk}}/"><div class="row spread"><span class="row"><span class="tile"><i data-lucide="{{i.icon}}"></i></span>{{i.code}}</span>{% include 'badge.html' %}</div>
+<h2>{{i.title}}</h2><p>{{i.equipment.room.floor}} · Auditoriya {{i.equipment.room}}</p><small>{{i.equipment.category}} · {{i.equipment}}</small>
+{% if i.note %}<div class="result">{{i.note|truncatechars:100}}</div>{% endif %}
+<footer class="row spread"><span class="row"><i data-lucide="users"></i>{% if i.count %}{{i.count}}{% else %}{{i.votes.count}}{% endif %} nəfər bildirib</span>{{i.created|date:"d.m.Y"}}</footer></a>

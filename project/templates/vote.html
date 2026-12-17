@@ -1,0 +1,1 @@
+{% if not user.is_staff and i.status != 'RESOLVED' %}{% if voted %}<div class="result">Bu problemi bildirmisiniz.</div>{% else %}<form method="post" action="/issue/{{i.pk}}/confirm/">{% csrf_token %}<button class="primary wide"><i data-lucide="hand"></i>Məndə də var</button></form>{% endif %}{% endif %}

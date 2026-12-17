@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading row"><div><h1>Salam, {{user.first_name}}!</h1><p>Kampusdakı problemləri izləyin və nasazlıqları bildirin.</p></div>{% if not user.is_staff %}{% include 'new.html' %}{% endif %}</div>
+<div class="columns"><section class="panel map"><div class="row spread"><h2>AzTU · Əsas korpus</h2><a href="/floor/" class="primary"><i data-lucide="layers"></i>2-ci mərtəbə <i data-lucide="arrow-right"></i></a></div>{% include 'scene.html' %}</section>
+<aside><div class="stats"><div class="panel"><i data-lucide="activity"></i><strong>{{active}}</strong>Aktiv problem</div><div class="panel"><i data-lucide="circle-check"></i><strong>{{done}}</strong>Həll edildi</div></div>
+<section class="panel"><h2>Son müraciətlər</h2>{% for i in recent %}{% include 'mini.html' %}{% empty %}Müraciət yoxdur.{% endfor %}<a class="link row" href="/all/">Bütün müraciətlər <i data-lucide="arrow-right"></i></a></section></aside></div>{% endblock %}

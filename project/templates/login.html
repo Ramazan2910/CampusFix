@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block layout %}login{% endblock %}
+{% block content %}
+<section class="entry"><div>{% include 'brand.html' %}
+<h1>Xoş gəlmisiniz!</h1><p>Davam etmək üçün hesabınıza daxil olun.</p>
+<form method="post">{% csrf_token %}
+{% if form.errors %}<p class="error">İstifadəçi adı və ya şifrə yanlışdır.</p>{% endif %}
+<label for="username">İstifadəçi adı</label><div class="field"><i data-lucide="user-round"></i><input required id="username" name="username" autocomplete="username" placeholder="İstifadəçi adınızı daxil edin"></div>
+<label for="pass">Şifrə</label><div class="field"><i data-lucide="lock-keyhole"></i><input required type="password" id="pass" name="password" autocomplete="current-password" placeholder="Şifrənizi daxil edin"><button type="button" class="plain" id="show" title="Şifrəni göstər"><i data-lucide="eye"></i></button></div>
+<button class="primary wide">Daxil ol <i data-lucide="arrow-right"></i></button></form>
+{% if users %}<div class="divider">Demo giriş</div>
+<form class="demos" method="post">{% csrf_token %}{% for person in users %}<button name="demo" value="{{person.username}}"><span class="avatar">{{person.initials}}</span><span>{{person.get_full_name}}<small>{% if person.is_staff %}Texniki əməkdaş{% else %}Tələbə {{forloop.counter}}{% endif %}</small></span><i data-lucide="chevron-right"></i></button>{% endfor %}</form>{% endif %}
+</div></section>
+<section class="hero"><div class="slogan"><div class="tag"><i data-lucide="graduation-cap"></i> Azərbaycan Texniki Universiteti</div>
+<h1>Bir problem. Bir müraciət.<br><em>Bir həll.</em></h1><p>Kampus problemlərinin qeydiyyatı və izlənməsi sistemi</p></div>
+{% include 'scene.html' %}
+</section>{% endblock %}

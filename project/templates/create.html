@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="narrow"><a class="link row" href="/floor/"><i data-lucide="arrow-left"></i>Kampus xəritəsi</a><h1>Yeni müraciət</h1>
+<section class="panel"><form method="post" id="report">{% csrf_token %}{{form.non_field_errors}}
+<div class="fields">{% for f in form %}<div>{{f.label_tag}}{{f}}{{f.errors}}</div>{% endfor %}</div>
+<button class="primary wide">Problemi bildir<i data-lucide="send"></i></button></form>
+<div id="duplicate" aria-live="polite">{% include 'duplicate.html' %}</div></section></div>
+{{inventory|json_script:"inventory"}}{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/campus/" class="link row"><i data-lucide="arrow-left"></i>Əsas korpus</a>
+<div class="heading row"><div><h1>2-ci mərtəbə</h1><p>Problemlərə baxmaq üçün auditoriyanı seçin.</p></div><select aria-label="Mərtəbə"><option disabled>1-ci mərtəbə · əlçatan deyil</option><option selected>2-ci mərtəbə</option><option disabled>3-cü mərtəbə · əlçatan deyil</option><option disabled>4-cü mərtəbə · əlçatan deyil</option></select></div>
+<div class="columns"><section class="panel plan"><div class="row spread"><h2>Mərtəbə planı</h2><span class="badge NEW">● Aktiv problem sayı</span></div>
+<svg viewBox="0 0 800 510" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="desk" stroke="#a4bbc9" fill="#fff" stroke-width="2"><rect x="8" width="22" height="19" rx="5"/><rect y="13" width="38" height="18" rx="4"/></g><g id="desks">{% for x in '1234' %}<use href="#desk" x="{% widthratio forloop.counter0 1 53 %}"/>{% endfor %}</g></defs>
+<rect x="10" y="10" width="780" height="490" fill="#f4f8fc" stroke="#365275" stroke-width="6"/><text x="400" y="262" font-size="16" letter-spacing="5">DƏHLİZ</text>
+{% for r in rooms %}<g class="room" role="button" tabindex="0" data-id="{{r.pk}}" transform="translate({{r.x}} {{r.y}})"><title>{{r.number}} · {{r.active}} aktiv problem</title>
+<rect width="260" height="190" stroke="#365275" stroke-width="5"/>
+<g transform="{% if forloop.counter > 3 %}translate(260 190) rotate(180){% endif %}"><use href="#desks" x="30" y="24"/><use href="#desks" x="30" y="65"/><path d="M40 0h180" stroke="#8bbdf2" stroke-width="6"/><path d="M18 190h42" stroke="#f4f8fc" stroke-width="7"/><path d="M18 190v-42a42 42 0 0 1 42 42" fill="none" stroke="#7190af" stroke-width="2"/></g>
+<g transform="translate(124 {% if forloop.counter > 3 %}48{% else %}148{% endif %})"><text font-size="32" font-weight="700">{{r.number}}</text>{% if r.active %}<circle cx="59" cy="-10" r="16" fill="#2465ef"/><text style="fill:white" x="59" y="-4" font-size="18">{{r.active}}</text>{% endif %}</g></g>{% endfor %}</svg>
+<small>Mərtəbə planı nümayiş məqsədilə sadələşdirilmişdir.</small></section>
+<aside class="panel" id="roomInfo"><div class="empty"><i data-lucide="mouse-pointer-click"></i><h2>Auditoriyanı seçin</h2></div>
+{% for r in rooms %}<div id="room{{r.pk}}" hidden><h2>Auditoriya {{r.number}}</h2><p>{{r.active}} aktiv problem</p>{% if not user.is_staff %}<a class="primary wide" href="/new/?room={{r.pk}}"><i data-lucide="plus"></i>Problemi bildir</a>{% endif %}{% for i in r.issues %}{% include 'mini.html' %}{% empty %}<p>Müraciət yoxdur.</p>{% endfor %}</div>{% endfor %}</aside></div>{% endblock %}

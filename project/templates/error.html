@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="panel narrow"><h1>{{status}}</h1><p>{% if status == 403 %}Bu əməliyyata icazə verilmir.{% elif status == 404 %}Səhifə tapılmadı.{% else %}Xəta baş verdi. Yenidən cəhd edin.{% endif %}</p><a class="link" href="/">Ana səhifə</a></div>{% endblock %}
